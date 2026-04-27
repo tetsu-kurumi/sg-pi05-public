@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sg-pi05"
+version = "0.1.0"
+description = "Spatial Scene Graph Encoder for the pi0.5 Vision-Language-Action model"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Tetsu Kurumisawa" },
+    { name = "Atharva Kashyap" },
+    { name = "Rishad Hasan" },
+]
+dependencies = [
+    "torch>=2.0",
+    "torch-geometric>=2.5",
+    "numpy",
+    "scipy",
+    "h5py",
+    "pyyaml",
+    "tqdm",
+    "matplotlib",
+    "Pillow",
+]
+
+[project.optional-dependencies]
+perception = [
+    "groundingdino-py",
+    "sam-2 @ git+https://github.com/facebookresearch/sam2.git",
+    "transformers>=4.40,<5.0",
+    "clip @ git+https://github.com/openai/CLIP.git",
+    "ftfy",
+    "open-clip-torch",
+]
+benchmark = [
+    "lerobot @ git+https://github.com/huggingface/lerobot.git",
+]
+video = [
+    "imageio",
+    "imageio-ffmpeg",
+]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+include = ["sg_pi05*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local data and large artifacts (download or generate, don't commit)
+data/
+checkpoints/
+outputs/
+wandb/
+runs/
+tensorboard/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Optional: local notebooks output
+*.ipynb_checkpoints/

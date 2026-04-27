@@ -1,0 +1,112 @@
+# SG-pi0.5 Base Configuration
+# All hyperparameters for training and evaluation
+
+# Scene Graph
+scene_graph:
+  n_max: 12                    # Maximum objects per scene graph
+  update_every: 5              # Update SG every N timesteps
+  displacement_threshold: 0.02 # Update if object moves > 2cm (meters)
+  conf_threshold: 0.35         # GroundingDINO confidence threshold
+  iou_threshold: 0.5           # Instance tracking IoU threshold
+
+# Perception
+perception:
+  clip_model: "ViT-B/32"
+  clip_dim: 512
+  depth_model: "vitl"
+
+# Node/Edge Features
+features:
+  node_raw_dim: 518            # CLIP(512) + centroid(3) + bbox(3)
+  node_dim: 256                # After NodeProjection
+  edge_raw_dim: 36             # rel_emb(32) + delta_xyz(3) + distance(1)
+  edge_dim: 64                 # After EdgeProjection
+  rel_emb_dim: 32
+  n_rel_types: 8
+
+# SSGE (GATv2 Encoder)
+ssge:
+  n_gat_layers: 2
+  heads: 4
+  dropout: 0.1
+  token_dim: 2048              # PaliGemma hidden dim
+
+# LoRA
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  targets:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+
+# Grounding Head
+grounding_head:
+  hidden_dim: 128
+  referent_weight: 0.6         # Target attention: 60% referent
+  anchor_weight: 0.4           # Target attention: 40% anchor
+
+# Loss Weights
+loss:
+  lambda_ground: 0.1
+  lambda_rel: 0.05
+
+# Optimizer (per-component learning rates)
+optimizer:
+  weight_decay: 0.01
+  grad_clip_max_norm: 1.0
+  lr_groups:
+    gnn: 1.0e-4
+    token_proj: 1.0e-4
+    grounding_head: 1.0e-4
+    lora: 5.0e-5
+    action_expert: 3.0e-5
+
+# Scheduler
+scheduler:
+  warmup_steps: 500
+  total_steps: 50000
+  eta_min: 1.0e-6
+
+# Training
+training:
+  stage1:
+    epochs: 20
+    batch_size: 256
+    precision: fp16             # V100 does NOT support bf16
+    lr: 3.0e-4
+  stage2:
+    per_gpu_batch_size: 8
+    gradient_accumulation_steps: 4
+    effective_batch_size: 256   # 8 GPUs * 8 batch * 4 accum
+    precision: bf16             # A40 supports bf16
+    gradient_checkpointing: true
+    checkpoint_every: 2000
+    keep_best_n: 3
+
+# Data
+data:
+  action_chunk_size: 8          # Action horizon H
+  paraphrase_prob: 0.5          # Probability of paraphrase substitution
+  mixture:                      # Data mixture weights
+    libero_full: 0.5
+    libero_spatial: 0.2
+    spatialcomp_train: 0.2
+    libero_long: 0.1
+
+# Evaluation
+evaluation:
+  n_episodes: 500               # Per benchmark
+  seeds: [42, 123, 456]
+
+# Reproducibility
+reproducibility:
+  seeds: [42, 123, 456]
+  deterministic: true
+  cudnn_benchmark: false
+
+# W&B
+wandb:
+  project: "deeprob-rat/sg-pi05"

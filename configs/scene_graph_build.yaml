@@ -1,0 +1,47 @@
+# Flat config consumed directly by SceneGraphBuilder for offline graph construction.
+# All keys are read via config[...] in sg_pi05/perception/scene_graph_builder.py.
+#
+# Paths below assume:
+#   * GroundingDINO is installed via pip (groundingdino-py) — its bundled
+#     config ships with the package; resolve at runtime if you prefer.
+#   * Pretrained weights are placed under checkpoints/perception/ (see README).
+
+device: cuda
+
+# Detection / tracking thresholds
+conf_threshold: 0.35
+iou_threshold: 0.5
+n_max: 12
+update_every: 5
+displacement_threshold: 0.02
+
+# Camera calibration for LIBERO 128x128 agentview camera.
+# ~45-deg vertical FOV → focal ≈ 154.6 px; principal point at image center;
+# identity extrinsic (centroids end up in camera/view frame).
+anchor_depth: 1.0
+anchor_pixel: [64, 64]
+camera_intrinsics:
+  - [154.6, 0.0, 64.0]
+  - [0.0, 154.6, 64.0]
+  - [0.0, 0.0, 1.0]
+extrinsic_transform:
+  - [1.0, 0.0, 0.0, 0.0]
+  - [0.0, 1.0, 0.0, 0.0]
+  - [0.0, 0.0, 1.0, 0.0]
+  - [0.0, 0.0, 0.0, 1.0]
+
+# GroundingDINO config — bundled with the groundingdino-py package.
+# If groundingdino is installed, resolve at runtime, e.g.:
+#   python -c "import groundingdino, os; print(os.path.join(os.path.dirname(groundingdino.__file__), 'config/GroundingDINO_SwinT_OGC.py'))"
+# Then paste the resolved path here (or set GDINO_CONFIG env var and edit the
+# scene_graph_builder to read it).
+gdino_config: /path/to/groundingdino/config/GroundingDINO_SwinT_OGC.py
+
+# Model weights — download as described in the README and place under
+# checkpoints/perception/.
+gdino_checkpoint: checkpoints/perception/groundingdino_swint_ogc.pth
+sam2_config: sam2_hiera_l.yaml          # resolved by SAM2's Hydra search path
+sam2_checkpoint: checkpoints/perception/sam2_hiera_large.pt
+depth_checkpoint: checkpoints/perception/depth_anything_v2_vitl.pth
+depth_model: vitl
+clip_model: ViT-B/32

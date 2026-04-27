@@ -1,0 +1,131 @@
+{
+  "checkpoint": "checkpoints/stage1_classproject/best.pt",
+  "n_test_edges": 1358,
+  "overall_accuracy": 0.9300441826215022,
+  "per_relation": [
+    {
+      "relation": "left_of",
+      "accuracy": 0.5161290322580645,
+      "support": 31
+    },
+    {
+      "relation": "right_of",
+      "accuracy": 0.5405405405405406,
+      "support": 37
+    },
+    {
+      "relation": "in_front_of",
+      "accuracy": 0.0,
+      "support": 2
+    },
+    {
+      "relation": "behind",
+      "accuracy": 0.0,
+      "support": 3
+    },
+    {
+      "relation": "above",
+      "accuracy": 0.9756944444444444,
+      "support": 576
+    },
+    {
+      "relation": "below",
+      "accuracy": 0.9779874213836478,
+      "support": 636
+    },
+    {
+      "relation": "near",
+      "accuracy": NaN,
+      "support": 0
+    },
+    {
+      "relation": "on_top_of",
+      "accuracy": 0.589041095890411,
+      "support": 73
+    }
+  ],
+  "confusion_matrix": [
+    [
+      16,
+      0,
+      0,
+      0,
+      8,
+      7,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      0,
+      0,
+      6,
+      11,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      1,
+      4,
+      0,
+      0,
+      562,
+      5,
+      0,
+      4
+    ],
+    [
+      3,
+      1,
+      0,
+      2,
+      4,
+      622,
+      0,
+      4
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      25,
+      5,
+      0,
+      43
+    ]
+  ],
+  "step": 2000,
+  "best_val_acc": 0.9526542324246772
+}
